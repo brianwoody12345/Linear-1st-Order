@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woody Calculus – Linear First-Order ODEs</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <style>
+    :root{--bg:#081028;--panel:#0f1a3a;--line:#20305e;--muted:#9fb3ff}
+    *{box-sizing:border-box}
+    body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial,sans-serif;background:var(--bg);color:#eef3ff;margin:0;padding:20px}
+    .wrap{max-width:1000px;margin:0 auto}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+    .slot{border:1px dashed #2a3a6c;border-radius:8px;min-height:48px;display:flex;align-items:center;justify-content:center;margin:8px;background:#0a1433;padding:6px 10px}
+    .slot.flash-green{box-shadow:0 0 0 3px rgba(74,222,128,.35) inset;border-color:#4ade80}
+    .slot.flash-red{box-shadow:0 0 0 3px rgba(248,113,113,.35) inset;border-color:#f87171}
+    .pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;background:rgba(10,20,51,.35);border:1px dashed #2a3a6c;border-radius:12px;padding:12px;min-height:54px}
+    .chip{padding:10px 14px;background:#0b1638;border:1px solid #2a3a6c;border-radius:10px;cursor:grab;font-size:16px;line-height:1.35;white-space:normal}
+    .chip.locked{opacity:.7;cursor:not-allowed}
+    .chip.selected{outline:2px solid #4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.25) inset}
+    .chip .katex, .slot .katex { pointer-events:none; }
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .pill{display:inline-block;background:#132352;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#9fb3ff}
+    button{background:#132352;border:1px solid #2a3a6c;color:#eef3ff;border-radius:8px;padding:6px 10px;cursor:pointer}
+    button:hover{background:#1a2a63}
+    h1{margin:8px 0 4px 0}
+    h2{margin:0 0 10px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Woody Calculus – Linear First-Order ODEs (<span id="ptotal">–</span> problems)</h1>
+    <div class="row">
+      <span class="pill">Recipe: standard form → integrating factor → multiply → product derivative → integrate → solve for y</span>
+    </div>
+
+    <div class="row" style="margin-top:8px">
+      <button id="prev">◀ Prev</button>
+      <span class="pill"><span id="pindex">1</span>/<span id="ptotal2">–</span></span>
+      <button id="next">Next ▶</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <div id="problem" class="card">
+      <h2 id="pTitle"></h2>
+      <p id="pPrompt" style="opacity:.85"></p>
+      <div id="slots"></div>
+      <div id="pool" class="pool"></div>
+      <p id="status" class="pill">Drag (or tap) the first step.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
